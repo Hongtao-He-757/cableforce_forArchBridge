@@ -9,7 +9,9 @@ on:
 jobs:
   test:
     name: 测试（阶段③，无需 OpenSees）
-    runs-on: ubuntu-latest
+    # ubuntu-latest 已是 26.04，setup-python 没有 3.9 的构建；
+    # 3.9 固定在 22.04，等以后升到 3.12 再换 runner。
+    runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
       matrix:
