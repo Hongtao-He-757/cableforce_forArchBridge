@@ -1,0 +1,19 @@
+# 源码分发（sdist）必须包含的文件。
+# wheel 的内容由 pyproject.toml 的 [tool.setuptools.package-data] 决定；
+# 这里显式列出，保证从 sdist 安装时也能拿到示例数据与文档。
+include LICENSE
+include README.md
+include README.en.md
+include CHANGELOG.md
+include CONTRIBUTING.md
+include CITATION.cff
+include pyproject.toml
+include requirements.txt
+include .gitattributes
+
+recursive-include cableforce/data *
+recursive-include tests *.py
+recursive-include examples *.py
+
+global-exclude __pycache__/*
+global-exclude *.py[cod]

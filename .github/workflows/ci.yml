@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: 测试（阶段③，无需 OpenSees）
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # demo 只做流程冒烟，不锁具体 eps；3.10+ 可在后续矩阵中逐步加入。
+        python-version: ["3.9"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: 安装依赖（只装阶段③所需的 extras）
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .[test]
+          # 求解器按 CLARABEL → ECOS → OSQP → SCS 自动挑选；demo 只做流程
+          # 冒烟、不再断言具体 eps，但仍锁版本以保证行为可复现。
+          pip install "cvxpy==1.6.5"
+
+      - name: 记录求解器环境（流程冒烟的可复现前提）
+        run: python -c "import cvxpy; print('cvxpy', cvxpy.__version__, cvxpy.installed_solvers())"
+
+      - name: 运行测试
+        run: pytest -q
+
+      - name: 冒烟 —— CLI 能读到随包分发的示例数据
+        run: python -m cableforce.cli info
+
+      - name: 冒烟 —— demo 的 balance 全流程（不校验具体数值）
+        run: |
+          python - <<'PY'
+          import numpy as np
+
+          from cableforce.config import MATRIX_NPZ, MODEL_XLSX, SECTION_DIR, SECTION_TXT
+          from cableforce.model.loader import ModelDataLoader
+          from cableforce.optimize.process import CalcAllProcess, ProcessContext
+
+          loader = ModelDataLoader(
+              excel_path=MODEL_XLSX,
+              sec_stress_folder=SECTION_DIR,
+              sec_stress_filename=SECTION_TXT,
+              verbose=False,
+          )
+          ctx = ProcessContext.from_npz(MATRIX_NPZ, loader=loader)
+          T, *_, info = CalcAllProcess(
+              ctx, "左塔", 100, 30, 10, 5, flag=[1, 1, 1, 1]
+          )
+
+          # 只验证流程：形状 / 有限值 / info 字段；不比较任何论文数值。
+          assert T.shape == (ctx.C2.shape[1], 1)
+          assert np.isfinite(T).all()
+          print("balance process ok | m =", ctx.C2.shape[1],
+                "| feasible =", info["feasible"])
+          PY

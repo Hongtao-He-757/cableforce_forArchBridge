@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "cableforce: cable-force optimization and construction-process verification for cable-stayed arch bridges"
+abstract: >-
+  A Python package for determining unstressed cable forces of cable-stayed
+  (cantilever-erection) arch bridges. It extracts influence matrices from an
+  OpenSees model, solves a three-layer lexicographic convex program
+  (accuracy floor → minimum cable force → minimum norm), and verifies the
+  result by replaying the whole erection process. The bundled demo case is
+  synthetic and intended for workflow demonstration only; real-bridge
+  validation is reported in the accompanying paper.
+version: 1.0.0
+date-released: 2026-12-02
+license: GPL-3.0-or-later
+repository-code: "https://github.com/Hongtao-He-757/cableforce_forArchBridge"
+authors:
+  - family-names: He
+    given-names: Hongtao
+    email: htao_he@163.com
+keywords:
+  - arch bridge
+  - cable force optimization
+  - construction control
+  - convex optimization
+  - OpenSees
+  - finite element

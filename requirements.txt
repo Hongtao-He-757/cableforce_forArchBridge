@@ -1,0 +1,17 @@
+# ---- 必需（阶段③ 索力优化）----
+numpy>=1.21
+pandas>=1.3
+scipy>=1.7
+cvxpy>=1.3
+openpyxl>=3.0
+tqdm>=4.60
+
+# ---- 可选：阶段①/②/④ 的有限元求解（建议 Python 3.9）----
+openseespy>=3.4; python_version < "3.13"
+
+# ---- 可选：模型可视化 ----
+pyvista>=0.38
+vtk>=9.0
+
+# ---- 可选：测试 ----
+pytest>=7.0

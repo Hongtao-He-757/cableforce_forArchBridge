@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# 打包中间产物（sdist 暂存目录 / 构建产物）
+cableforce-[0-9]*/
+*.whl
+*.tar.gz
+
+# 测试与缓存
+.pytest_cache/
+pytest-cache-files-*/
+.coverage
+htmlcov/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 编辑器 / Notebook
+.ipynb_checkpoints/
+.virtual_documents/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 运行产物
+results/
+*.log
+*.npy
+saved_camera.json
+for_save_OutputData/
+matrix_from_example.npz
+Z_T.npy

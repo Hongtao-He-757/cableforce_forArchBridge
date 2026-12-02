@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cableforce"
+version = "1.0.0"
+description = "Cable-force optimization and construction-process verification for cable-stayed (cantilever-erection) arch bridges"
+readme = "README.en.md"
+# 阶段③（核心）在 3.9 验证；3.10+ 预期可用但尚未纳入 CI。
+# 阶段①②④ 依赖 openseespy，轮子对版本敏感：3.13+ 请用 3.9 环境。
+requires-python = ">=3.9"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Hongtao He", email = "htao_he@163.com" }]
+keywords = [
+    "arch bridge",
+    "cable force optimization",
+    "convex optimization",
+    "construction control",
+    "OpenSees",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Civil Engineering",
+]
+dependencies = [
+    "numpy>=1.21",
+    "pandas>=1.3",
+    "scipy>=1.7",
+    "cvxpy>=1.3",
+    "openpyxl>=3.0",
+    "tqdm>=4.60",
+]
+
+[project.urls]
+Homepage = "https://github.com/Hongtao-He-757/cableforce_forArchBridge"
+Repository = "https://github.com/Hongtao-He-757/cableforce_forArchBridge"
+Issues = "https://github.com/Hongtao-He-757/cableforce_forArchBridge/issues"
+
+[project.optional-dependencies]
+# 阶段①/②/④ 的有限元求解（轮子对 Python 版本挑剔，建议 3.9）
+opensees = ["openseespy>=3.4; python_version < '3.13'"]
+# 模型渲染
+viz = ["pyvista>=0.38", "vtk>=9.0"]
+test = ["pytest>=7.0"]
+
+[project.scripts]
+cableforce = "cableforce.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cableforce*"]
+
+[tool.setuptools.package-data]
+# 示例数据随包分发，保证 pip 安装后 cableforce info 即可运行
+cableforce = [
+    "data/*.md",
+    "data/*.npz",
+    "data/*.xlsx",
+    "data/section/*.txt",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
