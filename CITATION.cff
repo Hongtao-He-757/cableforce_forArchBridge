@@ -13,6 +13,7 @@ abstract: >-
 version: 1.0.0
 date-released: 2026-12-02
 license: GPL-3.0-or-later
+doi: 10.5281/zenodo.24754226
 repository-code: "https://github.com/Hongtao-He-757/cableforce_forArchBridge"
 authors:
   - family-names: He

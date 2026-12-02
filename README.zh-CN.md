@@ -4,6 +4,7 @@
 
 [![CI](https://github.com/Hongtao-He-757/cableforce_forArchBridge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Hongtao-He-757/cableforce_forArchBridge/actions/workflows/ci.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24754226.svg)](https://doi.org/10.5281/zenodo.24754226)
 [![Python](https://img.shields.io/badge/python-3.9-blue.svg)](https://www.python.org/)
 
 **斜拉扣挂拱桥索力优化与施工全过程验证**（斜拉扣挂拱桥 / 拱圈精确成拱控制）
