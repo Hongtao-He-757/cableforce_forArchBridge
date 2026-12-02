@@ -2,6 +2,7 @@
 # wheel 的内容由 pyproject.toml 的 [tool.setuptools.package-data] 决定；
 # 这里显式列出，保证从 sdist 安装时也能拿到示例数据与文档。
 include LICENSE
+include NOTICE
 include README.md
 include README.en.md
 include CHANGELOG.md

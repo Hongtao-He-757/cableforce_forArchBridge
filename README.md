@@ -178,6 +178,7 @@ dz(T) = A · T + b,        A = C1 @ C2,      b = C1 @ dxg_dead      (k×m, k)
 ├── MANIFEST.in                       sdist 内容清单
 ├── .gitignore  .gitattributes        忽略规则 / 换行与二进制声明
 ├── LICENSE                           GPL-3.0-or-later 全文
+├── NOTICE                            版权与许可声明
 ├── CHANGELOG.md  CONTRIBUTING.md     版本记录 / 贡献指南
 ├── CITATION.cff                      引用元数据（CFF 1.2.0）
 ├── README.md                         本文件
