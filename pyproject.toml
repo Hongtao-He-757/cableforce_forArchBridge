@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "cableforce"
 version = "1.0.0"
 description = "Cable-force optimization and construction-process verification for cable-stayed (cantilever-erection) arch bridges"
-readme = "README.en.md"
+readme = "README.md"
 # 阶段③（核心）在 3.9 验证；3.10+ 预期可用但尚未纳入 CI。
 # 阶段①②④ 依赖 openseespy，轮子对版本敏感：3.13+ 请用 3.9 环境。
 requires-python = ">=3.9"
