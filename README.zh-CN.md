@@ -194,7 +194,7 @@ dz(T) = A · T + b,        A = C1 @ C2,      b = C1 @ dxg_dead      (k×m, k)
 
 ## 3. 安装
 
-**已验证环境**：Python **3.9.21**（conda 环境 `python39-opensees`），
+**已验证环境**：Python **3.9.21**，
 numpy / pandas / scipy / cvxpy 1.6.5 / openseespy / pyvista 0.45.2 / vtk 9.4.2。
 阶段③（核心）在 3.9 验证；3.10+ 预期可用但尚未纳入 CI。阶段①/②/④ 依赖
 `openseespy`，请优先使用 3.9 环境。

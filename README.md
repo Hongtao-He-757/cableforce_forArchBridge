@@ -123,7 +123,7 @@ Two objectives:
 
 ## 2. Install
 
-Tested with Python **3.9.21** (conda env `python39-opensees`), with numpy,
+Tested with Python **3.9.21**, numpy,
 pandas, scipy, cvxpy 1.6.5, openseespy, pyvista 0.45.2, vtk 9.4.2.
 Stage ③ is verified on 3.9; 3.10+ is expected to work but is not in CI yet.
 Stages ①/②/④ need `openseespy`; prefer a Python 3.9 environment for them.
